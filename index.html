@@ -1,0 +1,52 @@
+<html>
+
+<head>
+    <title>Eliot ALISE TOOL</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <meta charset="utf-8">
+    <script src="index.js"></script>
+    <script src="barcode.js"></script>
+</head>
+
+<body>
+
+<div class="modal" id="modal">
+    <svg id="barcode"></svg>
+</div>
+
+
+<div class="header">
+    <h1>ID Alise</h1>
+    <input type="text" id="userid" disabled>
+
+</div>
+
+
+
+<div class="keys">
+    <div class="btnrow">
+        <button onclick="handlebtn('1')">1</button>
+        <button onclick="handlebtn('2')">2</button>
+        <button onclick="handlebtn('3')">3</button>
+    </div>
+    <div class="btnrow">
+        <button onclick="handlebtn('4')">4</button>
+        <button onclick="handlebtn('5')">5</button>
+        <button onclick="handlebtn('6')">6</button>
+    </div>
+    <div class="btnrow">
+        <button onclick="handlebtn('7')">7</button>
+        <button onclick="handlebtn('8')">8</button>
+        <button onclick="handlebtn('9')">9</button>
+    </div>
+    <div class="btnrow">
+        <button onclick="handlebtn('<')"><-</button>
+        <button onclick="handlebtn('0')">0</button>
+        <button onclick="handlebtn('OK')" id="ok" disabled>Sans main</button>
+    </div>
+    <button onclick="handlebtn('debit')" style="margin: 10px;" id="debit">Débit autorisé</button>
+
+</div>
+</body>
+
+</html>
