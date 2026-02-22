@@ -325,7 +325,7 @@ input::placeholder {
 
 .modal-header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
     color: white;
 }
 
@@ -347,10 +347,11 @@ input::placeholder {
 
 #barcode {
     background: white;
-    padding: 40px;
+    padding: 20px;
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
-    max-width: 100%;
+    width: 70%;
+    max-width: 800px;
     height: auto;
 }
 

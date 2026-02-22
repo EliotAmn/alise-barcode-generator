@@ -23,8 +23,9 @@ function handlebtn(a) {
             lineColor: "#000",
             background: a == "debit" ? "#ff6b6b" : "#fff",
             displayValue: false,
-            width: 3,
-            height: 120,
+            width: 4,
+            height: 150,
+            margin: 10,
         });
 
         document.getElementById("modal").style.display = "flex";
