@@ -1,9 +1,11 @@
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 
 <head>
-    <title>Eliot ALISE TOOL</title>
+    <title>ALISE - Générateur de Codes-Barres</title>
     <link rel="stylesheet" type="text/css" href="styles.css">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="index.js"></script>
     <script src="barcode.js"></script>
 </head>
@@ -11,42 +13,72 @@
 <body>
 
 <div class="modal" id="modal">
-    <svg id="barcode"></svg>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Code-Barres Généré</h2>
+            <p class="tap-hint">Appuyez pour fermer</p>
+        </div>
+        <svg id="barcode"></svg>
+    </div>
 </div>
 
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="10" width="4" height="30" fill="currentColor"/>
+                <rect x="12" y="10" width="2" height="30" fill="currentColor"/>
+                <rect x="17" y="10" width="6" height="30" fill="currentColor"/>
+                <rect x="26" y="10" width="3" height="30" fill="currentColor"/>
+                <rect x="32" y="10" width="5" height="30" fill="currentColor"/>
+                <rect x="40" y="10" width="3" height="30" fill="currentColor"/>
+            </svg>
+        </div>
+        <h1>ALISE</h1>
+        <p class="subtitle">Générateur de Codes-Barres</p>
+    </div>
 
-<div class="header">
-    <h1>ID Alise</h1>
-    <input type="text" id="userid" disabled>
+    <div class="input-section">
+        <label for="userid">Identifiant (4-6 chiffres)</label>
+        <div class="input-wrapper">
+            <input type="text" id="userid" placeholder="Entrez l'ID" disabled>
+        </div>
+    </div>
 
+    <div class="keypad">
+        <div class="num-keys">
+            <div class="btnrow">
+                <button class="num-btn" onclick="handlebtn('1')">1</button>
+                <button class="num-btn" onclick="handlebtn('2')">2</button>
+                <button class="num-btn" onclick="handlebtn('3')">3</button>
+            </div>
+            <div class="btnrow">
+                <button class="num-btn" onclick="handlebtn('4')">4</button>
+                <button class="num-btn" onclick="handlebtn('5')">5</button>
+                <button class="num-btn" onclick="handlebtn('6')">6</button>
+            </div>
+            <div class="btnrow">
+                <button class="num-btn" onclick="handlebtn('7')">7</button>
+                <button class="num-btn" onclick="handlebtn('8')">8</button>
+                <button class="num-btn" onclick="handlebtn('9')">9</button>
+            </div>
+            <div class="btnrow">
+                <button class="num-btn delete-btn" onclick="handlebtn('<')">
+                    <span class="btn-icon">⌫</span>
+                </button>
+                <button class="num-btn" onclick="handlebtn('0')">0</button>
+                <button class="num-btn action-btn" onclick="handlebtn('OK')" id="ok" disabled>
+                    <span class="btn-text">Sans main</span>
+                </button>
+            </div>
+        </div>
+        <button class="debit-btn" onclick="handlebtn('debit')" id="debit">
+            <span class="btn-icon">⚠</span>
+            <span>Débit autorisé</span>
+        </button>
+    </div>
 </div>
 
-
-
-<div class="keys">
-    <div class="btnrow">
-        <button onclick="handlebtn('1')">1</button>
-        <button onclick="handlebtn('2')">2</button>
-        <button onclick="handlebtn('3')">3</button>
-    </div>
-    <div class="btnrow">
-        <button onclick="handlebtn('4')">4</button>
-        <button onclick="handlebtn('5')">5</button>
-        <button onclick="handlebtn('6')">6</button>
-    </div>
-    <div class="btnrow">
-        <button onclick="handlebtn('7')">7</button>
-        <button onclick="handlebtn('8')">8</button>
-        <button onclick="handlebtn('9')">9</button>
-    </div>
-    <div class="btnrow">
-        <button onclick="handlebtn('<')"><-</button>
-        <button onclick="handlebtn('0')">0</button>
-        <button onclick="handlebtn('OK')" id="ok" disabled>Sans main</button>
-    </div>
-    <button onclick="handlebtn('debit')" style="margin: 10px;" id="debit">Débit autorisé</button>
-
-</div>
 </body>
 
 </html>

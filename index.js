@@ -21,12 +21,15 @@ function handlebtn(a) {
         JsBarcode("#barcode", inputVal, {
             format: "CODE128",
             lineColor: "#000",
-            background: a == "debit" ? "#ff6060" : "#fff",
+            background: a == "debit" ? "#ff6b6b" : "#fff",
             displayValue: false,
-
+            width: 3,
+            height: 120,
         });
-        inputVal = "";
+
         document.getElementById("modal").style.display = "flex";
+        inputVal = "";
+        document.getElementById("userid").value = inputVal;
     }
     else if (a == "<") {
         inputVal = inputVal.slice(0, -1);
@@ -35,16 +38,24 @@ function handlebtn(a) {
         inputVal = inputVal + a;
         document.getElementById("userid").value = inputVal;
     }
+
+    // Update button states
     document.getElementById("debit").disabled = inputVal.length !== 0;
     document.getElementById("ok").disabled = inputVal.length < 4;
 }
 
-
-// on "modal" div click, close the modal
-
+// Initialize on page load
 window.onload = function () {
     document.getElementById("modal").addEventListener("click", function () {
         document.getElementById("modal").style.display = "none";
-        document.getElementById("userid").value = "";
+        var inputVal = "";
+        document.getElementById("userid").value = inputVal;
+        // Reset button states after closing modal
+        document.getElementById("debit").disabled = false;
+        document.getElementById("ok").disabled = true;
     });
+
+    // Initial button states
+    document.getElementById("debit").disabled = false;
+    document.getElementById("ok").disabled = true;
 };
